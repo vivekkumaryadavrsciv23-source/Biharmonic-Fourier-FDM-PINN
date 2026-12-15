@@ -1,0 +1,33 @@
+{
+  "arch": "fdm",
+  "bc": "FFFF",
+  "load": "sinusoidal",
+  "a": 1.0,
+  "b": 1.0,
+  "nx": 51,
+  "ny": 51,
+  "epochs": 15000,
+  "seed": 999,
+  "harmonic_indices": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "use_products": true,
+  "embed_dim": 2,
+  "n_params": 8578,
+  "grad_clip": 1.0,
+  "fd_order": 4,
+  "ssss_moment_weight": null,
+  "total_train_time_s": 148.43230299997958,
+  "ms_per_epoch": 9.895486866665305,
+  "peak_gpu_mb": 57.49365234375,
+  "center_pct_err": 0.1642175446429503,
+  "w_rel_l2": 0.001501600074469842,
+  "mx_rms": 0.021889637930492076,
+  "mx_rms_interior": 0.01650320436199722,
+  "mx_rms_boundary": 0.029274847864828646,
+  "my_rms": 0.02191625332065927,
+  "mxy_rms": 0.0052670199678020654
+}

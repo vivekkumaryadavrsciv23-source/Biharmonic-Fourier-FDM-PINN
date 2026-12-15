@@ -117,7 +117,7 @@ def load_convergence(results_dir):
     data = np.genfromtxt(csv_path, delimiter=',', names=True, dtype=float, max_rows=15001)
     return data
 
-def make_contour(ax, x, y, z, title, cmap='RdYlBu_r', fmt='%.2e', is_2x2=False):
+def make_contour(ax, x, y, z, title, cmap='RdYlBu_r', fmt='%.2e', is_2x2=False, vmin=None, vmax=None):
     """Create a publication-quality contour plot with large, bold, legible fonts"""
     n = int(np.sqrt(len(x)))
     if n*n != len(x):
@@ -133,7 +133,10 @@ def make_contour(ax, x, y, z, title, cmap='RdYlBu_r', fmt='%.2e', is_2x2=False):
         X, Y = np.meshgrid(xi, yi)
         Z = griddata((x, y), z, (X, Y), method='cubic')
     
-    cf = ax.contourf(X, Y, Z, levels=20, cmap=cmap)
+    if vmin is not None and vmax is not None:
+        cf = ax.contourf(X, Y, Z, levels=np.linspace(vmin, vmax, 21), cmap=cmap, vmin=vmin, vmax=vmax)
+    else:
+        cf = ax.contourf(X, Y, Z, levels=20, cmap=cmap)
     
     t_size = 17.5 if not is_2x2 else 17
     lbl_size = 19 if not is_2x2 else 18
@@ -339,7 +342,7 @@ def generate_error_contour_comparison(bc_type, load_type, out_dir):
         
         if w_ref_col:
             w_err = np.abs(data['w_dim_pred'] - data[w_ref_col])
-            make_contour(ax, x, y, w_err, lbl, 'hot_r', '%.1e', is_2x2=True)
+            make_contour(ax, x, y, w_err, lbl, 'hot_r', '%.1e', is_2x2=True, vmin=0.0, vmax=vmax)
     
     plt.tight_layout(rect=[0, 0, 1, 0.96], h_pad=2.0, w_pad=2.0)
     fname = f'{bc_type}_{load_type}_error_comparison.png'

@@ -1,7 +1,7 @@
 # Efficient PINN Architectures for Kirchhoff Plate Bending
 
 > **Associated Paper:**  
-> *"Comparative Assessment of Physics-Informed Neural Network Architectures with Hard Boundary Constraints for Kirchhoff Plate Bending: Vanilla, FDM-Hybrid, Fourier-Enhanced, and Fourier-FDM Formulations"*  
+> *"Mitigating the Fourth-Order Biharmonic Bottleneck in Physics-Informed Neural Networks: A Synergistic Fourier--Finite-Difference Framework with Exact Boundary Envelopes for Kirchhoff Plate Mechanics"*  
 > Vivek Kumar Yadav, Kshitij Kumar Yadav, Rajesh Kumar  
 > Department of Civil Engineering, Indian Institute of Technology (BHU), Varanasi
 
@@ -12,9 +12,10 @@
 This repository contains the complete implementation of a **40-case systematic benchmark** comparing four Physics-Informed Neural Network (PINN) architectures for solving the **Kirchhoff–Love thin plate bending problem** (biharmonic PDE).
 
 **Key Results:**
-- FDM-PINN is **13–56× faster** than Vanilla PINN with **37× less GPU memory**
-- Fourier-FDM PINN achieves the **lowest bending-moment errors** across all cases
-- Hard boundary constraints guarantee **exact BC satisfaction** — no penalty tuning needed
+- **FDM-PINN vs Vanilla PINN:** **13–56× faster** and up to **38× less GPU memory** (FFFF); **5–39× faster** and **12–66× less GPU memory** (SSSS)
+- **Fourier-FDM vs Fourier-AD:** **6.2–89.2× faster** and **8.9–40.7× less GPU memory** (FFFF); **7.1–15.6× faster** and **4.7–14.0× less GPU memory** (SSSS)
+- **Time-to-threshold & accuracy:** Fourier-FDM reaches deflection and moment thresholds **2.0–2.5× faster** than plain FDM with low multi-seed variance
+- **Verified common references:** 300×300 Navier (SSSS) and 32×32 full-symmetry Beam-Ritz / 301×301 FD (FFFF)
 
 ---
 
@@ -68,6 +69,13 @@ All architectures use **hard boundary constraint enforcement** via squared-envel
 ├── scripts/
 │   ├── generate_all_figures.py    # Reproduce all paper figures
 │   └── generate_comparative_figures.py
+│
+├── revision_benchmarks/
+│   ├── reference_solvers.py       # Verified 300-term Navier & 32-term full-symmetry Beam-Ritz
+│   ├── models_and_stencils.py     # Unified PINNs, 4th/2nd-order stencils, AD post-processing
+│   ├── run_suite.py               # Ablations: grid refinement, penalty weight, non-square, multi-seed
+│   ├── make_revision_figures.py   # Common-ref shared-scale & moment-Pareto figures
+│   └── make_all_common_ref_figures.py
 │
 └── README.md
 ```
@@ -127,12 +135,23 @@ jupyter nbconvert --to notebook --execute "path/to/notebook.ipynb"
 
 ---
 
-### 3. Reproducing Manuscript Figures
+### 3. Reproducing Common-Reference Evaluation & Revision Ablations
 
-To reproduce all comparative figures from the benchmark results:
+To re-evaluate all 40 benchmark predictions against the verified common references (`Navier-300` and `Beam-Ritz-32`) and regenerate all revised figures:
 ```bash
-cd scripts
-python generate_all_figures.py
+cd revision_benchmarks
+python make_revision_figures.py
+python make_all_common_ref_figures.py
+```
+
+To run the controlled Phase 3 ablation suites (grid refinement, SSSS penalty sensitivity, non-square `1.5m x 1.0m` plate, 3-seed pilot, or full matched 4-architecture VM suite):
+```bash
+python revision_benchmarks/run_suite.py --suite grid_refinement
+python revision_benchmarks/run_suite.py --suite penalty_sensitivity
+python revision_benchmarks/run_suite.py --suite nonsquare
+python revision_benchmarks/run_suite.py --suite pilot_multiseed_stencil
+# Full 4-architecture matched suite (recommended on T4/cluster GPU):
+python revision_benchmarks/run_suite.py --suite full_matched_vm
 ```
 
 ---

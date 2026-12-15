@@ -8,9 +8,7 @@ __pycache__/
 *.py[cod]
 *.pyo
 
-# ── Model weights (large binary files) ───────────────
-*.pt
-*.pth
+# ── Model weights (keep .pt/.pth archived for reproducibility; only ignore .ckpt) ──
 *.ckpt
 
 # ── Large data files (regeneratable) ─────────────────
@@ -48,3 +46,6 @@ desktop.ini
 # ── Outputs folders (figures inside results) ──────────
 **/results/*/figures/
 **/outputs/
+
+# ── Separate future manuscript drafts ─────────────────
+CMAME_Manuscript_Plan.md

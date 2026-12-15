@@ -194,7 +194,7 @@ fig, ax = plt.subplots(figsize=(10, 5))
 for i, (arch, color) in enumerate(zip(archs, arch_colors)):
     ax.bar(x + i*w - 1.5*w, ffff_mx_rms[:, i], w, label=arch, color=color, edgecolor='white', linewidth=0.5)
 ax.set_xlabel('Loading Case')
-ax.set_ylabel('$M_x$ RMS Error (N·m)')
+ax.set_ylabel('$M_x$ RMS Error (N·m/m)')
 ax.set_title('Bending Moment $M_x$ RMS Error — Fully Clamped (FFFF)')
 ax.set_xticks(x)
 ax.set_xticklabels(loads)
@@ -338,7 +338,7 @@ for i in range(5):
     for j in range(4):
         ax.text(j, i, f'{ffff_mx_rms[i,j]:.3f}', ha='center', va='center', fontsize=9,
                 color='white' if np.log10(ffff_mx_rms[i,j]) > 0 else 'black')
-ax.set_title('$M_x$ RMS Error (N·m) — Fully Clamped (FFFF)')
+ax.set_title('$M_x$ RMS Error (N·m/m) — Fully Clamped (FFFF)')
 cbar = plt.colorbar(im, ax=ax, label='$\\log_{10}(M_x$ RMS Error$)$')
 plt.tight_layout()
 plt.savefig(os.path.join(OUT, 'FFFF_Mx_RMS_heatmap.png'))
