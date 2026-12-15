@@ -107,8 +107,8 @@ pip install torch numpy matplotlib scipy pandas jupyter
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/vivekkumaryadavrsciv23-source/Efficient-PINN-Kirchhoff-Plate-Bending.git
-cd Efficient-PINN-Kirchhoff-Plate-Bending
+git clone https://github.com/vivekkumaryadavrsciv23-source/Biharmonic-Fourier-FDM-PINN.git
+cd Biharmonic-Fourier-FDM-PINN
 ```
 
 2. Open any benchmark notebook, for example:
