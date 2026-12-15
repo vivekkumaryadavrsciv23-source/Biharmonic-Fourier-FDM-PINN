@@ -182,6 +182,44 @@ def generate_comparative_side_by_side(tbl):
     plt.close(fig)
 
 
+def generate_convergence_common(bc, load, out_dir):
+    """Regenerate 4-panel training loss convergence figure using canonical result dirs."""
+    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+    fig.suptitle(
+        f"Training Loss Convergence — {LOAD_TITLES[load]} ({bc})",
+        fontsize=18, fontweight="bold", y=0.98,
+    )
+    panel_labels = [f"({c}) {lbl}" for c, lbl in zip("abcd", ARCH_LABELS)]
+    for ax, ak, col, plbl in zip(axes.ravel(), ARCH_KEYS, ARCH_COLORS, panel_labels):
+        rdir = REPO / CANONICAL_RESULTS[(bc, load, ak)]
+        csv_path = rdir / "training_convergence.csv"
+        if not csv_path.is_file():
+            raise FileNotFoundError(f"Missing convergence CSV: {csv_path}")
+        epochs, tot, pde = [], [], []
+        with open(csv_path, encoding="utf-8", errors="ignore", newline="") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                epochs.append(float(row["epoch"]))
+                tot.append(float(row["total_loss"]))
+                pde.append(float(row["pde_loss"]))
+        epochs = np.asarray(epochs)
+        tot = np.clip(np.asarray(tot), 1e-16, None)
+        pde = np.clip(np.asarray(pde), 1e-16, None)
+        ax.semilogy(epochs, tot, color=col, linewidth=1.8, label="Total Loss", alpha=0.95)
+        if not np.allclose(tot, pde, rtol=1e-4, atol=1e-12):
+            ax.semilogy(epochs, pde, color=col, linewidth=1.4, linestyle="--", label="PDE Loss", alpha=0.75)
+        ax.set_xlabel("Epoch")
+        ax.set_ylabel("Loss (log scale)")
+        ax.set_title(plbl, fontweight="bold", pad=8)
+        ax.legend(loc="upper right", framealpha=0.9)
+        ax.grid(True, alpha=0.35, linewidth=0.8)
+        ax.set_xlim([0, epochs[-1]])
+
+    fig.tight_layout(rect=[0, 0, 1, 0.95], h_pad=1.8, w_pad=1.8)
+    fig.savefig(out_dir / f"{bc}_{load}_convergence.png", dpi=220)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     tbl = json.loads((HERE / "results" / "common_reference_rescore_40cases.json").read_text())
     for bc in ["SSSS", "FFFF"]:
@@ -191,6 +229,7 @@ if __name__ == "__main__":
             for ak in ARCH_KEYS:
                 generate_summary_common(bc, load, ak, w_ref, out_dir)
             generate_shared_error_4panel(bc, load, w_ref, out_dir)
+            generate_convergence_common(bc, load, out_dir)
             print(f"Finished {bc} {load}", flush=True)
     generate_comparative_side_by_side(tbl)
-    print("All main_body, appendix, and comparative figures regenerated cleanly!")
+    print("All main_body, appendix, convergence, and comparative figures regenerated cleanly!")

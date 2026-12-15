@@ -114,7 +114,7 @@ def load_convergence(results_dir):
     csv_path = os.path.join(results_dir, 'training_convergence.csv')
     if not os.path.isfile(csv_path):
         return None
-    data = np.genfromtxt(csv_path, delimiter=',', names=True, dtype=float, max_rows=15001)
+    data = np.genfromtxt(csv_path, delimiter=',', names=True, dtype=float)
     return data
 
 def make_contour(ax, x, y, z, title, cmap='RdYlBu_r', fmt='%.2e', is_2x2=False, vmin=None, vmax=None):
