@@ -14,7 +14,7 @@ This repository contains the complete implementation of a **40-case systematic b
 **Key Results:**
 - **FDM-PINN vs Vanilla PINN:** **13–56× faster** and up to **38× less GPU memory** (FFFF); **5–39× faster** and **12–66× less GPU memory** (SSSS)
 - **Fourier-FDM vs Fourier-AD:** **6.2–89.2× faster** and **8.9–40.7× less GPU memory** (FFFF); **7.1–15.6× faster** and **4.7–14.0× less GPU memory** (SSSS)
-- **Time-to-threshold & accuracy:** Fourier-FDM reaches deflection and moment thresholds **2.0–2.5× faster** than plain FDM with low multi-seed variance
+- **Time-to-threshold & accuracy:** Fourier-FDM reaches deflection and moment thresholds **2.3–2.7× faster** than plain FDM with low multi-seed variance
 - **Verified common references:** 300×300 Navier (SSSS) and 32×32 full-symmetry Beam-Ritz / 301×301 FD (FFFF)
 
 ---
